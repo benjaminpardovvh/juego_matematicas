@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Casino Complejo</title>
+<meta name="claude:search" content="Juego de casino en español: carta más alta mezclada con póker y operaciones matemáticas contra el dealer Luigi. Los números complejos son un bonus opcional. Incluye cartas de mesa, tragaperras con retos, tienda, objetivos, cómodines y siete personajes con mecánicas propias. Estética pixel art de casino con tutorial interactivo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=VT323&family=Pixelify+Sans&family=Cinzel&family=Press+Start+2P&display=swap">
+<style>
+:root{color-scheme:dark;--felt:#0b3d2a;--felt2:#06241a;--gold:#f2c14e;--ink:#f5ecd0;--red:#c0152b;--card:#fffdf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,var(--felt) 0,var(--felt2) 80%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:560px;margin:auto;padding:14px 14px 40px;text-align:center}
+h1,h2{font-family:'Rye',Georgia,serif;color:var(--gold);text-shadow:0 0 14px #f2c14e88;font-weight:400;margin:.3em 0}
+h1{font-size:2rem}h2{font-size:1.35rem}
+.neon{color:#ff4d6d;text-shadow:0 0 10px #ff4d6d}
+.btn{background:linear-gradient(#ffe08a,#d4a02a);color:#2a1a00;border:0;border-radius:10px;padding:11px 16px;font:700 1rem Georgia,serif;margin:5px 3px;cursor:pointer;box-shadow:0 3px 0 #7a5a10}
+.btn:disabled{opacity:.4}.btn.sec{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--gold);border-radius:99px;padding:3px 10px;font-size:.78rem;background:#0006}
+.cw{display:flex;flex-direction:column;align-items:center;gap:3px}
+.card{width:62px;height:92px;background:var(--card);color:#111;border-radius:8px;border:2px solid #cbb;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0;font:700 1.1rem Georgia,serif;cursor:pointer}
+.card span{font-size:1.4rem;line-height:1}.card small{font-size:.68rem;color:#555}
+.card.red{color:var(--red)}.card.sel{opacity:.3}
+.card.back{background:repeating-linear-gradient(45deg,#7a0f1e,#7a0f1e 6px,#a3162a 6px,#a3162a 12px);color:#f2c14e;justify-content:center}
+.cxb{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:6px;font:.8rem Georgia;padding:1px 10px;cursor:pointer}.cxb.on{background:var(--gold);color:#2a1a00}
+.hint{font-size:.72rem;color:#7dff9a;font-style:normal}
+.box{background:#0007;border:2px solid var(--gold);border-radius:14px;padding:11px;margin:10px 0}
+.chip{display:inline-flex;background:var(--card);color:#111;border-radius:8px;padding:6px 9px;font-weight:700;cursor:pointer}.chip.red{color:var(--red)}
+.op{background:var(--gold);color:#2a1a00;border:0;border-radius:50%;width:36px;height:36px;font:700 1.2rem Georgia;margin:3px;cursor:pointer}
+.seq{min-height:46px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.dealer{display:flex;align-items:center;gap:10px;text-align:left;justify-content:center}
+.avatar{width:54px;height:54px;border-radius:50%;background:#2fa84f;border:3px solid var(--gold);display:grid;place-items:center;font:1.9rem 'Rye',serif;color:#fff;flex:none}
+.quote{background:#fff2;border-radius:12px;padding:7px 12px;font-style:italic;font-size:.9rem}
+.reels{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.reel{width:74px;height:86px;background:#fff;border:4px solid var(--gold);border-radius:10px;display:grid;place-items:center;font-size:2.5rem;color:#111}
+input{width:88px;padding:10px;font:1.1rem Georgia;border-radius:8px;border:2px solid var(--gold);background:#fffdf5;color:#111;text-align:center}
+.up{width:100%;text-align:left;margin:5px 0}.up b{display:block}
+.big{font-size:1.4rem;color:var(--gold)}.good{color:#7dff9a}.bad{color:#ff7d8d}.lbl{font-size:.75rem;opacity:.7;margin-top:6px}
+footer{font-size:.7rem;opacity:.6;margin-top:24px}
+.dbox{position:relative;display:flex;gap:10px;align-items:center;text-align:left;margin:12px 0;padding:12px;cursor:pointer;min-height:112px}
+.dbox .pt{font-size:2.2rem;flex:none;width:58px;height:58px;display:grid;place-items:center}
+.dbox .tx{flex:1}.dbox .nm{font-weight:700;font-size:.85rem;margin-bottom:4px}
+#tw{font-size:1.02rem;line-height:1.35;min-height:3.9em}#tw.th{font-style:italic;opacity:.85}
+.dbox .arr{position:absolute;right:10px;bottom:4px;font-style:normal;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.d-def{background:#000a;border:2px solid var(--gold);border-radius:12px}
+.d-lucas{background:#0b0b18;color:#fff;border:4px solid #fff;border-radius:12px;box-shadow:0 0 0 4px #2a7fd4,0 0 0 7px #0b0b18;font-family:'Pixelify Sans',monospace}.d-lucas .nm{color:#ffd24a}
+.d-fritz{background:#000 repeating-linear-gradient(#0000 0 2px,#ffffff0d 2px 3px);color:#e8e8e8;border:2px solid #aaa;font-family:'VT323',monospace;box-shadow:inset 0 0 40px #0008}.d-fritz #tw{font-size:1.35rem}.d-fritz .nm{font-size:1.1rem;color:#fff}.d-fritz .nm::before{content:'● REC  ';color:#f33}
+.d-hk{flex-direction:column;background:radial-gradient(#000c,#0000 80%);color:#f3f1e8;font-family:Cinzel,Georgia,serif;text-align:center;border:0;padding:16px 12px}.d-hk .tx{text-align:center}.d-hk .pt{width:auto;height:auto;font-size:1.6rem}.d-hk .nm{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+.d-hk::before,.d-hk::after{content:'◆ ─── ❖ ─── ◆';color:#fff9;font-size:.7rem}
+.d-hk.hc .nm{color:#ff7b7b}.d-hk.hn .nm{color:#6fe3d6}.d-hk.he .nm{color:#f2c14e}
+.d-jimbo{background:#374244;color:#fff;border:4px solid #1d2829;border-radius:14px;box-shadow:inset 0 0 0 3px #4f6367,0 4px 0 #0e1516;font-family:'Pixelify Sans',monospace}.d-jimbo .pt{background:#fe5f55;border-radius:50%;border:3px solid #1d2829}.d-jimbo .nm{color:#fda200}.d-jimbo .arr{color:#fe5f55}
+.d-flower{background:#000;color:#fff;border:5px solid #fff;font-family:'VT323',monospace;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 5px #7a4cff}.d-flower #tw{font-size:1.4rem}.d-flower .pt{border:3px solid #fff;background:#10002b}.d-flower .nm{color:#7ee8fa;font-size:1rem}
+.dbox .nm.fm{color:#ff6b81!important}
+.d-pork{background:#f1e3bd;color:#1a1208;border:4px solid #1a1208;border-radius:6px;font-family:Rye,Georgia,serif;cursor:default;box-shadow:4px 4px 0 #1a1208;font-size:.95rem}.d-pork .nm{color:#8a1c1c}
+*{border-radius:0!important}
+body{font-family:'Pixelify Sans',monospace;font-size:17px;background-color:#0b3d2a;background-image:conic-gradient(#0e4a31 25%,#0b3d2a 0 50%,#0e4a31 0 75%,#0b3d2a 0);background-size:32px 32px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0002 2px 3px);z-index:9}
+h1,h2{font-family:'Press Start 2P',monospace;text-shadow:3px 3px 0 #000;line-height:1.5}h1{font-size:1.15rem}h2{font-size:.85rem}
+.btn{font-family:'Press Start 2P',monospace;font-size:.62rem;line-height:1.5;border:4px solid #000;background:#f2c14e;box-shadow:inset -4px -4px 0 #b9852a,inset 4px 4px 0 #ffe9a8,4px 4px 0 #000;padding:10px 12px;margin:6px 4px 8px}
+.btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #b9852a,inset 4px 4px 0 #ffe9a8}
+.btn.sec{background:#3a1d6e;color:#f2c14e;box-shadow:inset -4px -4px 0 #24104a,inset 4px 4px 0 #5a3a9a,4px 4px 0 #000}
+.btn.up b{margin-bottom:4px}
+.pill{font-family:'Press Start 2P',monospace;font-size:.5rem;border:3px solid #000;background:#3a1d6e;color:#ffe9a8;padding:5px 7px;box-shadow:3px 3px 0 #000}
+.box{border:4px solid #000;background:#12062b;box-shadow:inset 0 0 0 3px #f2c14e,4px 4px 0 #000;padding:14px}
+.card{border:3px solid #000;box-shadow:3px 3px 0 #000;background:#fffbe8;font-family:'Press Start 2P',monospace;font-size:.7rem;width:58px;height:86px}
+.card span{display:flex}.card small{font-family:'Pixelify Sans',monospace;font-size:.75rem;color:#444}
+.card.back{background:conic-gradient(#a3162a 25%,#7a0f1e 0 50%,#a3162a 0 75%,#7a0f1e 0);background-size:12px 12px}
+.card.sel{opacity:.35}
+.cxb{font-family:'Press Start 2P',monospace;font-size:.55rem;border:3px solid #000;background:#3a1d6e;color:#ffe9a8}.cxb.on{background:#7a4cff;color:#fff}
+.chip{border:3px solid #000;box-shadow:3px 3px 0 #000;font-family:'Press Start 2P',monospace;font-size:.6rem}
+.op{border:3px solid #000;box-shadow:3px 3px 0 #000;background:#f2c14e}
+.avatar{border:4px solid #000;box-shadow:inset 0 0 0 3px #ffe9a8;font-family:'Press Start 2P',monospace;font-size:1.2rem}
+.quote{border:3px solid #000;background:#12062b}
+input{border:4px solid #000;font-family:'Press Start 2P',monospace;font-size:.7rem}
+.reel{border:4px solid #000;box-shadow:inset 0 0 0 3px #f2c14e}
+.dbox{box-shadow:4px 4px 0 #000}
+.d-tut{background:#12062b;border:4px solid #000;box-shadow:inset 0 0 0 3px #f2c14e,4px 4px 0 #000;color:#fff}.d-tut .avatar{background:#2fa84f;color:#fff}.d-tut .nm{color:#7dff9a;font-family:'Press Start 2P',monospace;font-size:.55rem}
+.e{width:1.15em;height:1.15em;image-rendering:pixelated;vertical-align:-.2em}
+@keyframes hl{50%{outline-color:#fff}}.hl{outline:4px solid #ff4d6d;outline-offset:3px;animation:hl .5s steps(2) infinite}
+.d-b-piz{background:#ffcf2e;color:#3b0a0a;border:5px solid #d62828;font-family:'Press Start 2P',monospace;font-size:.7rem}.d-b-piz .nm{color:#d62828}
+.d-b-dlr{background:#050805;color:#7dff7d;border:3px solid #2d6a2d;font-family:'VT323',monospace;text-shadow:0 0 6px #3f3}.d-b-dlr #tw{font-size:1.35rem}
+.d-b-bad{background:#1a0f2e;color:#ffd6ec;border:4px solid #ff77bd;font-family:'Pixelify Sans',monospace}.d-b-bad .nm{color:#7ee8fa}
+.d-b-les{background:#2a1a0e;color:#f3e2b8;border:5px solid #8a5a2b;font-family:Cinzel,Georgia,serif;box-shadow:inset 0 0 30px #000}.d-b-les .nm{color:#ffb454}
+.d-b-meg{background:#0a0000;color:#ffd9a0;border:4px solid #c9a227;font-family:Cinzel,Georgia,serif;box-shadow:inset 0 0 0 3px #6e0000}.d-b-meg .nm{color:#ff5a5a}
+.d-b-hrt{background:#2b0505;color:#ffb3b3;border:4px solid #b30000;font-family:'VT323',monospace}.d-b-hrt #tw{font-size:1.4rem}.d-b-hrt .nm{color:#ff4040}
+.d-b-san{background:#000;color:#fff;border:6px solid #fff;font-family:'VT323',monospace;text-transform:lowercase}.d-b-san #tw{font-size:1.4rem}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div>
+<footer>Proyecto escolar de matemáticas. Fan-game sin afiliación con Nintendo, Team Cherry, LocalThunk ni los creadores de FNaF. Sin arte oficial.</footer></div>
+<script>
+const $=s=>document.querySelector(s),ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const C=(re,im)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),sub=(a,b)=>C(a.re-b.re,a.im-b.im),mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),mod=z=>Math.hypot(z.re,z.im);
+const OPF={'+':add,'−':sub,'×':mul},OPS=['+','−','×'];
+const num=n=>String(+n.toFixed(2)).replace('-','−');
+function fmt(z){const{re,im}=z;if(!im)return num(re);const ia=Math.abs(im),s=(ia==1?'':num(ia))+'i';if(!re)return(im<0?'−':'')+s;return num(re)+(im<0?' − ':' + ')+s}
+const SUITS=['♠','♥','♦','♣'],RN=r=>({1:'A',11:'J',12:'Q',13:'K'}[r]||r),rc=()=>({r:ri(1,13),s:SUITS[ri(0,3)]});
+// valor real = r. Forma compleja (opcional): r ± (r mod 4 + 1)i según el palo
+const cval=(c,x)=>x?C(c.r,(SUITS.indexOf(c.s)%2?1:-1)*(c.r%4+1)):C(c.r,0);
+function poker(cs){const n={},u={};cs.forEach(c=>{n[c.r]=(n[c.r]||0)+1;u[c.s]=(u[c.s]||0)+1});
+const v=Object.values(n).sort((a,b)=>b-a),rs=new Set(cs.map(c=>c.r));if(rs.has(1))rs.add(14);
+let st=false;for(let i=1;i<=10;i++)if([0,1,2,3,4].every(k=>rs.has(i+k)))st=true;
+const fl=Math.max(...Object.values(u))>=5;
+if(v[0]>=4)return['Póker',3];if(st&&fl)return['Escalera de color',4];if(v[0]==3&&v[1]>=2)return['Full',2.5];
+if(fl)return['Color',2];if(st)return['Escalera',2];if(v[0]==3)return['Trío',1.75];
+if(v[0]==2&&v[1]==2)return['Doble par',1.5];if(v[0]==2)return['Par',1.25];return['Carta alta',1]}
+const MX=2;
+function dealerResults(cs){const vs=cs.map(c=>cval(c,0)),res=[];
+function go(m,z,n,c){if(n>=2)res.push(mod(z));if(n<5)for(let i=0;i<vs.length;i++)if(!(m>>i&1)){
+if(!n)go(1<<i,vs[i],1,0);else for(const f of[add,sub,mul]){const c2=c+(f===mul?1:0);if(c2<=MX)go(m|1<<i,f(z,vs[i]),n+1,c2)}}}
+go(0,null,0,0);return res.sort((a,b)=>b-a)}
+const CH={
+gambler:{n:'Apostador',e:'🎲',d:'Equilibrado. Mejoras visibles y casi siempre buenas.'},
+fritz:{n:'Fritz',e:'🐻',d:'Arranca con ×1.5, pero la máquina da mejoras 100% al azar (a ciegas) y las malas abundan.',m:1.5,blind:1},
+lucas:{n:'Lucas',e:'🧢',d:'Ve el resultado de la siguiente carta y el máximo posible. A cambio, la tragaperras le pone operaciones más difíciles.',lucas:1},
+hc:{n:'Hornet · Cazadora',e:'🗡️',d:'Modo base: tus cartas tienden a salir más altas.',boost:1},
+hn:{n:'Hornet · Navegante',e:'🧭',d:'La máquina da mejoras muy buenas, pero no ves las cartas de la mesa.',nav:1},
+he:{n:'Hornet · Errante',e:'🕸️',d:'Sal del casino a comprar mejoras con fichas. La máquina sigue siendo opcional.',wander:1},
+jimbo:{n:'Jimbo',e:'🃏',d:'Empieza con un cómodín. Gana más cumpliendo objetivos; los demás personajes solo reciben fichas.',jimbo:1},
+flower:{n:'Flowery',e:'🌼',d:'Todo su puntaje ×1.6. A cambio, tras cada victoria debe escoger un reto en el bar de la Diabla. La tragaperras solo cada 4 rondas.',m:1.6,flower:1}};
+const UP=[
+{n:'Multiplicador ×1.2',d:'Todo tu puntaje ×1.2',g:1,f:s=>s.mult*=1.2},
+{n:'+15% al puntaje',d:'Bonus porcentual',g:1,f:s=>s.flat+=15},
+{n:'+1 cambio de mano',d:'Un recambio extra por ronda',g:1,f:s=>s.redraw++},
+{n:'+1 carta',d:'Mano más grande (máx. 5)',g:1,f:s=>s.size=Math.min(5,s.size+1)},
+{n:'Bonus de póker +0.25',d:'Mejora tus combinaciones',g:1,f:s=>s.pp+=.25},
+{n:'Multiplicador ×1.5',d:'¡Muy buena!',g:2,f:s=>s.mult*=1.5},
+{n:'Recarga imaginaria ℂ',d:'+1 uso de números complejos',g:2,f:s=>s.cxu++},
+{n:'+40% al puntaje',d:'¡Muy buena!',g:2,f:s=>s.flat+=40},
+{n:'Bonus de póker +0.5',d:'¡Muy buena!',g:2,f:s=>s.pp+=.5},
+{n:'+2 cambios de mano',d:'¡Muy buena!',g:2,f:s=>s.redraw+=2},
+{n:'Maldición ×0.85',d:'Tu puntaje se encoge',g:0,f:s=>s.mult*=.85},
+{n:'Impuesto −10%',d:'Restas 10% al puntaje',g:0,f:s=>s.flat-=10},
+{n:'−1 cambio de mano',d:'Mín. 0',g:0,f:s=>s.redraw=Math.max(0,s.redraw-1)},
+{n:'Luigi se concentra',d:'El dealer juega mejor',g:0,f:s=>s.db+=.08},
+{n:'−1 carta',d:'Mano más chica (mín. 3)',g:0,f:s=>s.size=Math.max(3,s.size-1)}];
+const JK=[
+{n:'Joker Clásico',d:'+20% al puntaje',f:x=>[20,1]},
+{n:'Joker Doble',d:'×1.25',f:x=>[0,1.25]},
+{n:'Joker de Pares',d:'×1.3 si hay Par o mejor',f:x=>[0,x.pmm>1?1.3:1]},
+{n:'Joker de Mesa',d:'+15% por carta de mesa usada',f:x=>[15*x.tab,1]},
+{n:'Joker de Corazones',d:'×1.1 por ♥ usado',f:x=>[0,1.1**x.h]},
+{n:'Joker Cuadrado',d:'×1.3 si usas 4+ cartas',f:x=>[0,x.n>=4?1.3:1]}];
+const OBJ=[
+{d:'Usa 3 o más cartas',c:x=>x.n>=3},
+{d:'Usa una carta de la mesa',c:x=>x.tab>0},
+{d:'Usa una carta compleja ℂ',cxr:1,c:x=>x.cx>0},
+{d:'Termina con Par o mejor',c:x=>x.pmm>1},
+{d:'Logra |z| ≥ 80',c:x=>x.m>=80},
+{d:'Usa solo multiplicaciones (2+ cartas)',c:x=>x.ops.length>0&&x.ops.every(o=>o=='×')},
+{d:'Usa 2 cartas del mismo palo',c:x=>x.su>=2}];
+function genOpts(p,nav){const used=new Set(),out=[];while(out.length<4){const g=Math.random()>=p?0:(nav&&Math.random()<.6?2:1);
+const pool=UP.map((u,i)=>i).filter(i=>UP[i].g==g&&!used.has(i));if(!pool.length)continue;const i=pool[ri(0,pool.length-1)];used.add(i);out.push(i)}return out}
+const SY=['🍒','🍋','🔔','7️⃣','💎'];
+function genQ(sy,cx,hd){
+if(!cx){const a=ri(2,9),b=ri(2,9),c=ri(2,6),d=ri(2,6),e=ri(2,5);
+if(hd)return{t:`(${a} + ${b}) × ${c} − ${d} × ${e}`,a:C((a+b)*c-d*e,0)};
+const T={'🍒':[`${a} + ${b} × ${c}`,a+b*c],'🍋':[`${a} × ${b} − ${c}`,a*b-c],'🔔':[`(${a} + ${b}) × ${c}`,(a+b)*c],'7️⃣':[`(${a} − ${b})²`,(a-b)**2],'💎':[`${a}² + ${b}²`,a*a+b*b]}[sy];return{t:T[0],a:C(T[1],0)}}
+const a=C(ri(-5,6),ri(-5,6)),b=C(ri(-4,5),ri(-4,5)),k=C(ri(-5,6),ri(-5,6)),A=`(${fmt(a)})`,B=`(${fmt(b)})`;
+if(hd)return{t:`${A} × ${B} + (${fmt(k)})`,a:add(mul(a,b),k)};
+if(sy=='🍒')return{t:`${A} + ${B}`,a:add(a,b)};if(sy=='🍋')return{t:`${A} − ${B}`,a:sub(a,b)};
+if(sy=='💎')return{t:`${A}²`,a:mul(a,a)};
+if(sy=='7️⃣')return{t:`${A} × conjugado de ${B}`,a:mul(a,C(b.re,-b.im))};return{t:`${A} × ${B}`,a:mul(a,b)}}
+const WIN=['¡Ay, qué suerte! Esta vez te la llevas.','Mmm... buena jugada, forastero.','Pasas, pero la casa se pone seria.'];
+const LOSE=['¡Jajaja! La casa siempre gana.','Mi suerte verde no falla. ¡Fuera de la mesa!','Vuelve cuando sepas multiplicar.'];
+const HELLO=['Bienvenido a mi casino. ¡Apuesta con cabeza!','La mesa es de todos... incluso mía.','Esta ronda huele a trébol...'];
+let S=null;const CC=()=>CH[S.ch];
+const DF=[{n:'Primerizo',q:.4,g:.18,r:2,d:'Luigi juega flojo y mejora despacio. +1 cambio de mano. Las mejoras siempre se ven.'},{n:'Aficionado',q:.18,g:.175,r:1,d:'Equilibrado.'},{n:'Veterano',q:.1,g:.14,r:1,d:'Luigi juega fino desde el inicio.'},{n:'Apostador experto',q:.075,g:.165,r:1,d:'Luigi casi perfecto y sube rápido. Suerte.'}];let dif=1;
+const PK=[
+{n:'Monóculo de cerdo 🔍',d:'Ves las cartas de la mesa durante 3 rondas',p:8,f:s=>s.see=(s.see||0)+3},
+{n:'Corazón ❤️',d:'Si pierdes una ronda, la repites (se gasta)',p:10,f:s=>s.heart=(s.heart||0)+1},
+{n:'Café ☕',d:'+1 cambio de mano por ronda',p:5,f:s=>s.redraw++},
+{n:'Bomba de humo 💨',d:'Esquiva un reto obligatorio de la Diabla',p:6,f:s=>s.smoke=(s.smoke||0)+1},
+{n:'Piedra de afilar 🪨',d:'+15% al puntaje',p:4,f:s=>s.flat+=15}];
+const PGL=['Monedas primero, preguntas después. Bienvenido al Emporio.','Mira nada más, un navegante que no ve ni su propia mesa. Tengo justo lo que necesitas. Por un precio, claro.','Aquí no se fía. Ni a los marineros.','Compra algo o deja de gastar mi aire, mastuerzo.'];
+const DL2={
+lucas:[['t','¿Por qué dejaron pasar a un niño?... y encima me dan ganas de abrazarlo.'],['f','Pequeño, esto no es un parque. ¿Te perdiste?'],['p','No... me dijeron que aquí se juega con números. Solo quiero ganar sin que nadie salga lastimado.'],['f','Qué ternura. Nadie sale lastimado... salvo el que pierda. Pero a ti te voy a cuidar. Mucho.'],['p','...Gracias, supongo. ¿Puedo elegir el veneno más suave, por favor?'],['f','Claro, cariño. Elige. Pero no te me vayas.']],
+fritz:[['f','Ohhh, un sobreviviente. Hueles a pizza vieja y a cámara de seguridad.'],['p','Acabo de pasar la noche contra todo lo que se mueve en una pizzería. Un bar no me asusta.'],['f','¿Modo lúnatico? Qué adorable. Aquí los monstruos no tocan la puerta: se sientan contigo.'],['p','Entonces dame un reto. Ya estoy acostumbrado a que todo salga mal.'],['f','Esa actitud me enamora. Elige tu veneno, guardia.']],
+hc:[['f','Una guerrera con aguja e hilo... el aroma de la caza es delicioso.'],['p','No vine a beber. Vine a ganar.'],['f','Todas dicen lo mismo. Esa aguja, ¿cuántos han caído en ella?'],['p','Los suficientes. Sé quién eres, demonio. Acabemos con esto.'],['f','¡Ja! La cazadora quiere cazarme. Elige tu veneno y veremos quién es la presa.']],
+hn:[['f','Una navegante... ¿cuántas estrellas seguiste para acabar en mi barra?'],['p','Un buen mapa lo trazo yo. Pero aquí hay tanto humo que no veo ni la mesa.'],['f','Qué lástima, ¿verdad? Algunas cosas conviene no verlas. Ni la salida.'],['p','Siempre hay una ruta. Dame los retos y encuentro el camino.'],['f','Mmm, qué confianza. Elige, navegante: el mar es mío.']],
+he:[['f','Una errante. Vienes a comprar, a beber o a huir, ¿verdad?'],['p','A lo que me convenga. Tengo fichas y no tengo prisa.'],['f','Qué combinación tan peligrosa. Todos los caminos acaban en mi barra, viajera.'],['p','Entonces cobra tus chupitos y muéstrame qué se vende.'],['f','Trato justo. Pero recuerda: yo cobro con intereses.']],
+jimbo:[['t','Una carta con sombrero de bufón... ¿quién la dejó entrar?'],['p','¡Hola, hola! Soy Jimbo y hoy te voy a enseñar cómo funciona este bar. ¡Es muy fácil!'],['f','Yo ya sé cómo funciona. Yo lo inventé.'],['p','¡Perfecto! Primero: aquí eliges uno de tres chupitos. ¡Cada uno trae un reto y un premio! ¡Mientras más fuerte, mejor premio!'],['f','Me estás explicando mi propio bar.'],['p','Segundo: si cumples el reto en la próxima ronda, ¡recibes la recompensa! Y si no... ¡no te preocupes, solo pierdes todo!'],['f','Ay, no... me estoy enamorando de un tutorial.'],['p','¡Y tercero: los comodínes lo hacen todo mejor! ¡Ahora elige tu primer chupito!']],
+flower:[['f','Una flor... qué ruido tan bonito para un tallo tan pequeño.'],['p','¡¡Hola, hola!! ¿Es esto un bar? ¡Siempre quise venir a un bar! ¿Hay flores? ¡Debería haber más flores!'],['f','Hay una. Y no es de adorno.'],['p','¡Ja ja ja! ¡Qué graciosa! ¡Dame un reto, el más difícil, lo voy a aplastar!'],['f','Qué energía... me encanta. Pero no te vas a poder echar atrás, florecita.']]};
+const DLG={
+lucas:['¿Por qué dejaron pasar a un niño?... Y encima me dan ganas de protegerlo.','Ay, pequeño, aquí solo sirvo cosas fuertes. Pero tranquilo, yo te cuido... mucho. Muchísimo. Mientras no te vayas.'],
+fritz:['Huele a pizza vieja y a miedo. Este hombre ya sobrevivió a cosas peores que yo.','¿Modo lúnatico, eh? Entonces no te vas a asustar de mí... todavía.'],
+hc:['Una cazadora. Esa aguja no es de adorno.','Caza lo que quieras en mi bar, guerrera. Pero la presa vas a ser tú.'],
+hn:['Una navegante, siempre buscando mejores vientos. Hoy todos soplan hacia mí.','¿Perdida? Con tanto humo no se ve la mesa. El mapa de este bar solo tiene una salida: yo.'],
+he:['Una errante: viene a comprar, a beber o a huir. Quizá a las tres.','Siéntate, viajera. Todos los caminos acaban en mi barra. Compra lo que quieras: lo pagarás igual.'],
+jimbo:['¿Un comodín? ¿Quién dejó entrar a una carta de la baraja?','No dice nada, solo sonríe... y esa sonrisa pintada ya es mía.'],
+flower:['Una flor ruidosa en mi bar. ¿Quién le dio el pase? Tanta personalidad en un solo tallo...','Pétalos y mucho ruido, ¿eh? Te voy a dar un reto a tu medida. Y no podrás huir de él.']};
+const RT=[
+{d:'Gana con |z| ≥ 250',c:x=>x.m>=250},
+{d:'Gana usando 4+ cartas',c:x=>x.n>=4},
+{d:'Gana usando solo ×',c:x=>x.n>1&&x.ops.every(o=>o=='×')},
+{d:'Gana sin cambiar tu mano',c:()=>S.left==S.redraw},
+{d:'Gana usando 2+ cartas ℂ',cxr:1,c:x=>x.cx>=2},
+{d:'Gana usando 2 cartas de la mesa',c:x=>x.tab>=2},
+{d:'Gana con Par o mejor',c:x=>x.pmm>1},
+{d:'Gana con el doble del puntaje de Luigi',c:(x,r)=>r.ps>=2*r.ds}];
+function newGame(k){const c=CH[k];S={ch:k,dif,round:1,mult:c.m||1,flat:0,redraw:DF[dif].r,size:4,pp:0,db:0,chips:0,me:0,dia:1,cxu:1,reto:null,jk:c.jimbo?[0]:[]};deal()}
+const hd=()=>{const a=rc();if(!CC().boost)return a;const b=rc();return b.r>a.r?b:a};
+function newHand(){S.hand=Array.from({length:S.size},hd);S.pool=S.hand.concat(S.table);S.cx={};S.seq=[];S.ops=[];S.max=CC().lucas?dealerResults(S.pool)[0]:0}
+function deal(){S.table=[rc(),rc()];S.dh=Array.from({length:Math.min(5,4+(S.round>=5))},rc);newHand();S.left=S.redraw;S.res=null;S.slot=null;S.msg='';S.bar=0;
+const ob=OBJ.filter(o=>!o.cxr||S.cxu>0);S.obj=ob[ri(0,ob.length-1)];S.q=HELLO[ri(0,2)];S.screen='play';startBoss()}
+const pv=i=>cval(S.pool[i],S.cx[i]),hid=i=>CC().nav&&!(S.see>0)&&i>=S.hand.length;
+const evalSeq=()=>{let z=pv(S.seq[0]);for(let k=1;k<S.seq.length;k++)z=OPF[S.ops[k-1]](z,pv(S.seq[k]));return z};
+const pm=cs=>{const[n,m]=poker(cs);return[n,m>1?m+S.pp:1]};
+function ctx(){const u=S.seq.map(i=>S.pool[i]),z=S.seq.length?evalSeq():C(0,0),sc={},p=pm(S.pool);u.forEach(c=>sc[c.s]=(sc[c.s]||0)+1);
+return{n:u.length,tab:S.seq.filter(i=>i>=S.hand.length).length,cx:S.seq.filter(i=>S.cx[i]).length,h:u.filter(c=>c.s=='♥').length,su:Math.max(0,...Object.values(sc)),ops:S.ops,m:mod(z),z,pn:p[0],pmm:p[1]}}
+function total(x){let a=S.flat+S.chips*.5,m=1;S.jk.forEach(i=>{const[p,q]=JK[i].f(x);a+=p;m*=q});return x.m*x.pmm*S.mult*(1+.1*x.cx)*Math.max(.2,1+a/100)*m}
+function removeAt(p){S.seq.splice(p,1);if(S.ops.length)S.ops.splice(p<S.ops.length?p:p-1,1)}
+function stand(){const x=ctx(),ps=bossP(total(x),x),dc=(S.boss&&S.boss.id=='bad'?(S.dh=S.hand.slice()):S.dh).concat(S.table),r=dealerResults(dc),d=DF[S.dif],
+dmod=r[Math.floor(d.q*r.length)],[dn,dm]=poker(dc),gr=Math.pow(1+d.g,S.round-1)*(1+S.db)*(S.boss?S.boss.bd*(1+.2*(S.pact||0)):1),ds=dmod*dm*gr;let win=ps>ds*(S.boss&&S.boss.id=='les'?1.15:1),msg='',fail=0,rm='';if(win&&S.reto){if(S.reto.c(x,{ps,ds})){S.reto.rw.forEach(i=>UP[i].f(S));rm='😈 ¡Reto cumplido! Premio: '+S.reto.rw.map(i=>UP[i].n).join(' + ')+'. ';S.reto=null}else if(S.smoke>0){S.smoke--;S.reto=null;rm='💨 Bomba de humo: esquivas el reto. '}else{win=false;fail=1;rm='😈 No cumpliste el reto: '+S.reto.d+'. '}}
+if(win){S.chips+=3;msg='🪙 +3 fichas por ganar. ';if(S.boss){S.boss.rw(S);for(let i=0;i<(S.pact||0);i++){const g=UP.map((u,k)=>k).filter(k=>UP[k].g==2),k=g[ri(0,g.length-1)];UP[k].f(S);msg+=UP[k].n+'. '}msg+='👑 ¡Jefe vencido! '+S.boss.rwt+'. '}if(S.obj.c(x)){if(CC().jimbo){const f=JK.map((j,i)=>i).filter(i=>!S.jk.includes(i));
+if(f.length&&S.jk.length<5){const i=f[ri(0,f.length-1)];S.jk.push(i);msg+=`🎯 ¡Objetivo cumplido! Nuevo cómodín: ${JK[i].n}`}else msg+='🎯 Objetivo cumplido (sin espacio para más cómodines)'}
+else{S.chips+=3;msg+='🎯 ¡Objetivo cumplido! +3 fichas'}}else msg+='🎯 Objetivo no cumplido'}
+if(x.cx>0)S.cxu--;let save=0;if(!win&&!fail&&S.heart>0){S.heart--;save=1}S.res={x,ps,ds,dmod,dn,dm,gr,win,fail,save};S.msg=rm+msg;if(S.see>0)S.see--;S.q=(win?WIN:LOSE)[ri(0,2)];S.screen='result'}
+const ACT={
+start:t=>newGame(t.dataset.v),menu:()=>S=null,dif:t=>{dif=+t.dataset.v},dnext:()=>{const n=(DL2[S.ch]||[0]).length;if(S.di<n-1)S.di++;else S.dd=1},
+retry:()=>deal(),
+tutorial:()=>{newGame('gambler');S.tut=0;S.hand=[{r:7,s:'♥'},{r:9,s:'♠'},{r:4,s:'♦'},{r:12,s:'♣'}];S.table=[{r:3,s:'♥'},{r:10,s:'♦'}];S.dh=[{r:2,s:'♠'},{r:3,s:'♥'},{r:2,s:'♦'},{r:4,s:'♣'}];S.pool=S.hand.concat(S.table);S.cx={};S.seq=[];S.ops=[];S.left=1;S.dif=0;S.screen='play'},
+tnext:()=>{S.tut++},tgo:()=>{try{localStorage.setItem('tutdone','1')}catch(e){}dif=0;newGame('gambler')},
+hok:t=>{SEEN[t.dataset.v]=1;try{localStorage.setItem('seen',JSON.stringify(SEEN))}catch(e){}},
+bnext:()=>{if(S.bi<S.boss.intro.length-1)S.bi++;else if(S.boss.id=='meg')S.screen='pact';else beginBoss()},
+pact:t=>{S.pact=+t.dataset.v;beginBoss()},
+sac:()=>{const c=S.pool.map((x,i)=>i).filter(i=>!S.seq.includes(i)&&i!=S.lock);S.lock=c[ri(0,c.length-1)];S.sac=1},
+tend:()=>{try{localStorage.setItem('tutdone','1')}catch(e){}S=null},
+pork:()=>{S.pk=[...PK.keys()].sort(()=>Math.random()-.5).slice(0,3);S.pg=S.pg0?PGL[ri(2,3)]:PGL[1];S.pg0=1;S.screen='pshop'},
+pbuy:t=>{const k=+t.dataset.k,it=PK[S.pk[k]];if(S.chips>=it.p){S.chips-=it.p;it.f(S);const rest=[...PK.keys()].filter(i=>!S.pk.includes(i));if(rest.length)S.pk[k]=rest[ri(0,rest.length-1)];S.pg='Equipa lo que compraste, ¿entendido? Y ya salió algo nuevo en su lugar.'}},
+bar:()=>{S.bar=1;S.di=0;S.dd=DL2[S.ch]?0:1;const r=[...RT.keys()].filter(i=>!RT[i].cxr||S.cxu>0).sort(()=>Math.random()-.5).slice(0,3),pk=g=>{const p=UP.map((u,i)=>i).filter(i=>UP[i].g==g);return p[ri(0,p.length-1)]};
+S.bo=r.map((x,i)=>({r:x,sh:i+1,rw:i==0?[pk(1)]:i==1?[pk(2)]:[pk(2),pk(2)]}));S.screen='bar'},
+sip:t=>{const o=S.bo[+t.dataset.v];S.me+=o.sh;S.dia+=ri(1,3);S.reto={d:RT[o.r].d,c:RT[o.r].c,rw:o.rw};
+S.bm=S.me<S.dia?(S.chips+=4,'🏆 ¡Vas con menos chupitos que la Diabla! +4 fichas.'):S.me>=S.dia+3?(S.flat-=10,'🥴 Vas muy pasado de chupitos: resaca (−10% al puntaje).'):'🍸 Empate de chupitos... sigue el duelo.';S.screen='barres'},
+pick:t=>{const i=+t.dataset.k,p=S.seq.indexOf(i);if(p>=0)removeAt(p);else if(S.seq.length<5&&i!=S.lock&&!(S.boss&&S.boss.id=='bad'&&S.seq.length&&S.pool[i].r<=S.pool[S.seq[S.seq.length-1]].r)){S.seq.push(i);if(S.seq.length>1)S.ops.push('+')}},
+unpick:t=>removeAt(+t.dataset.k),cx:t=>{if(S.cxu>0)S.cx[+t.dataset.k]=!S.cx[+t.dataset.k]},
+op:t=>{const k=+t.dataset.k,used=S.ops.filter((o,i)=>i!=k&&o=='×').length;let n=OPS.indexOf(S.ops[k]);do{n=(n+1)%3}while(OPS[n]=='×'&&used>=MX);S.ops[k]=OPS[n]},
+clear:()=>{S.seq=[];S.ops=[]},redraw:()=>{if(S.left>0){S.left--;newHand()}},
+stand:()=>{stand();if(S.tut!=null){S.res.ds=Math.min(S.res.ds,S.res.ps*.6);S.res.win=true;S.screen='tres'}},next:()=>{S.round++;deal()},slot:()=>{S.slot={};S.screen='slot'},shop:()=>{S.screen='shop'},
+buy:t=>{const u=UP[+t.dataset.v],p=u.g==2?10:5;if(S.chips>=p){S.chips-=p;u.f(S)}},
+spin:()=>{S.slot.sp=1;let n=0;const t=setInterval(()=>{S.slot.reels=[0,1,2].map(()=>SY[ri(0,4)]);if(++n>12){clearInterval(t);S.slot.sp=0;S.slot.qq=genQ(S.slot.reels[0],0,CC().lucas)}render()},90)},
+cxq:()=>{S.slot.cx=1;S.slot.qq=genQ(S.slot.reels[0],1,CC().lucas)},
+check:()=>{const g=id=>parseFloat(($(id).value||'0').replace('−','-').replace(',','.'))||0,s=S.slot,q=s.qq.a;
+const ok=g('#re')==q.re&&(!s.cx||g('#im')==q.im),r=s.reels,jp=r[0]==r[1]&&r[1]==r[2],c=CC();
+if(ok&&s.cx)S.chips+=3;if(ok&&jp)S.flat+=10;s.ok=ok;s.jp=ok&&jp;s.blind=S.dif>0&&(!!c.blind||!ok);s.opts=genOpts(c.blind||!ok?.5:c.nav?.95:.85,c.nav);S.screen='pick'},
+choose:t=>{const u=UP[+t.dataset.v];u.f(S);S.got=u;S.screen='got'}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;if(S&&S.tut!=null&&!TA(t))return;ACT[t.dataset.a](t);if(S&&S.tut!=null)tutAdv();render()});
+const red=c=>c.s=='♥'||c.s=='♦';
+const EM=/\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*|[0-9]\uFE0F?\u20E3/gu,PXC={};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function pix(ch){if(PXC[ch])return PXC[ch];const N=20,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');
+x.font='16px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';
+const col={'♠':'#161616','♣':'#161616','♥':'#d1182b','♦':'#d1182b'}[ch[0]];if(col)x.fillStyle=col;x.fillText(ch,N/2,N/2+1);
+const d=x.getImageData(0,0,N,N),a=d.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i+3]>110?255:0;for(let k=0;k<3;k++)a[i+k]=Math.round(a[i+k]/85)*85}x.putImageData(d,0,0);return PXC[ch]=cv.toDataURL()}
+const ph=s=>s.replace(EM,m=>`<img class="e" alt="${m}" src="${pix(m)}">`);
+function pixify(r){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())if(/\p{Extended_Pictographic}|\u20E3/u.test(n.nodeValue))ns.push(n);
+ns.forEach(n=>{const s=document.createElement('span');s.innerHTML=ph(esc(n.nodeValue));n.replaceWith(...s.childNodes)})}
+const TUT=['¡Hola! Soy Luigi, el dealer. Tú y yo armamos una operación con cartas y gana quien saque el puntaje más alto. ¿Practicamos?',
+'Estas son tus cartas. Cada una vale su número: A=1, J=11, Q=12, K=13. Toca la Q (12).',
+'¡Bien! Ahora toca el 10 de la MESA. Las cartas de la mesa son de todos, ¡úsalas también!',
+'Entre las dos cartas hay un símbolo. Tócalo hasta que diga ×. Multiplicar crea números grandes (máx. 2 veces × por operación).',
+'12 × 10 = 120. ¡Buen puntaje! Ahora pulsa PLANTARSE para comparar con el mío.',
+'',
+'Si ganas, sigues: tragaperras en rondas pares y el bar de la Diabla en las impares. Dan mejoras, pero el bar te pone retos obligatorios.',
+'Extras: pares, tríos y escaleras multiplican tu puntaje (póker). El botón ℂ vuelve complejas tus cartas (+10%), pero solo UNA vez por partida. Las 🪙 fichas sirven para comprar cosas.',
+'Cada personaje tiene su propia regla. Elige uno, escoge dificultad y... ¡suerte!'];
+const seqH=()=>`<div class="seq">${S.seq.map((ci,k)=>{const c=S.pool[ci];return`<span class="chip ${red(c)?'red':''}">${RN(c.r)}${c.s}</span>`+(k<S.ops.length?`<button class="op ${S.tut==3?'hl':''}" data-a="op" data-k="${k}">${S.ops[k]}</button>`:'')}).join('')}</div>`;
+function coachH(){const t=S.tut,r=S.res,txt=t==5?`Tú sacaste ${num(r.ps)} y yo ${num(r.ds)}. Gana quien tenga más puntos; si pierdes, se acaba la partida. Lo demás lo irás descubriendo jugando.`:TUT[t];
+const nx=t==0?'<button class="btn" data-a="tnext">SIGUIENTE ▶</button>':t==5?'<button class="btn" data-a="tgo">¡JUGAR DE VERDAD!</button>':'';
+return`<div class="dbox d-tut"><div class="pt"><div class="avatar">L</div></div><div class="tx"><div class="nm">LUIGI · TUTORIAL ${t+1}/6</div><div id="tw" data-t="${txt}"></div></div></div><div class="row">${nx}${t<5?'<button class="btn sec" data-a="tend">SALTAR</button>':''}</div>`}
+function tutScreen(){const t=S.tut,x=ctx();let h=coachH();
+if(t>=1&&t<=4)h+=`<div class="lbl">MESA</div><div class="row">${S.table.map((c,i)=>cardH(c,4+i,S.seq.includes(4+i))).join('')}</div><div class="box">${seqH()}${S.seq.length>1?`<div class="big">= ${fmt(x.z)}</div>`:'<small>Aquí se arma tu operación</small>'}</div><div class="lbl">TU MANO</div><div class="row">${S.hand.map((c,i)=>cardH(c,i,S.seq.includes(i))).join('')}</div><button class="btn ${t==4?'hl':''}" data-a="stand" ${t==4?'':'disabled'}>PLANTARSE</button>`;
+else if(t==5)h+=`<div class="box"><h2 class="good">¡GANAS!</h2>Tú: <span class="big">${num(S.res.ps)}</span><br>Luigi: <span class="big">${num(S.res.ds)}</span></div>`;
+return h}
+function tutAdv(){const s=S.tut;if(s==1&&S.seq.includes(3))S.tut=2;else if(s==2&&S.seq.includes(5))S.tut=3;else if(s==3&&S.ops[0]=='×')S.tut=4;else if(s==4&&S.screen=='tres')S.tut=5}
+function TA(t){const a=t.dataset.a,k=+t.dataset.k,s=S.tut;return a=='tend'||(s==1?a=='pick'&&k==3:s==2?a=='pick'&&k==5:s==3?a=='op':s==4?a=='stand':s==5?a=='tgo':a=='tnext')}
+const SEEN=(()=>{try{return JSON.parse(localStorage.getItem('seen')||'{}')}catch(e){return{}}})();
+const HT={mesa:'Las cartas de la MESA se comparten con Luigi. Puedes usarlas en tu operación igual que las de tu mano.',poker:'Si entre tu mano y la mesa hay pares, tríos, color o escalera, tu puntaje se multiplica. Míralo en la etiqueta Póker bajo tus cartas.',obj:'Cada ronda hay un 🎯 objetivo. Si ganas y lo cumples, recibes fichas 🪙 (o un cómodín si juegas con Jimbo).',redraw:'El botón 🔄 cambia toda tu mano, pero tienes pocos cambios por ronda. Úsalo cuando tus cartas sean malas.',cx:'El botón ℂ sobre una carta la vuelve número complejo (+10% por carta). ¡Solo puedes usarlo UNA vez por partida!',reto:'Tienes un RETO obligatorio de la Diabla: cumple lo que pide al ganar esta ronda o pierdes. A cambio, ganas un premio.',joker:'Los cómodínes 🃏 mejoran tu puntaje solos. Se consiguen cumpliendo objetivos.',boss:'¡Ronda de JEFE! Juegas contra un rival especial con una regla propia (la ves arriba). Si lo vences, el premio es grande.',slot:'Gira la máquina y resuelve la operación. Si aciertas eliges 1 de 4 mejoras; si fallas, recibes una a ciegas. El Reto complejo da +3 fichas.',bar:'En el bar eliges un veneno: un reto y un premio. El reto es OBLIGATORIO en la siguiente ronda. Más chupitos = mejor premio, pero cuida no pasarte de los de ella.',shop:'Aquí compras mejoras con tus fichas 🪙. No necesitas pasar por la tragaperras.',pork:'Porkrind vende objetos útiles por fichas. Cuando compras uno, aparece otro en su lugar.'};
+const hintH=k=>SEEN[k]?'':`<div class="box" style="border-color:#7ee8fa"><small>💡 ${HT[k]}</small><br><button class="btn sec" data-a="hok" data-v="${k}">ENTENDIDO</button></div>`;
+function hintsPlay(){const L=[['boss',S.boss?1:99],['mesa',1],['poker',1],['obj',2],['redraw',2],['cx',3],['reto',S.reto?1:99],['joker',S.jk.length?1:99]],h=L.find(([k,r])=>!SEEN[k]&&S.round>=r);return h?hintH(h[0]):''}
+const BOSS=[
+{id:'piz',n:'Pizzaface',e:'🍕',bd:1,q:'¡Hora de la pizza!',rule:'PIZZA TIME: tienes 30 s para plantarte (si no, se planta solo). Antes de los 15 s: puntaje ×1.5.',intro:['¡¡PIZZA TIME!! ¿Creías que ibas a ganar tranquilo?','Tic, tac... ¡30 segundos! ¡Corre, corre, corre!'],rw:s=>{s.mult*=1.3;s.chips+=6},rwt:'×1.3 permanente y +6 fichas'},
+{id:'dlr',n:'El Dealer',e:'🎭',bd:1.3,q:'Todo o nada.',rule:'ESPOSAS: una carta tuya queda bloqueada. SIERRA: el puntaje del dealer ×1.3.',intro:['Bienvenido... firma aquí.','Esta noche las reglas las pongo yo. Una de tus cartas va esposada.','Y la sierra... corta doble.'],rw:s=>{s.chips*=2},rwt:'tus fichas se duplican'},
+{id:'bad',n:'Badeline',e:'🌙',bd:.9,q:'Respira.',rule:'PARTE DE TI: juega con tus mismas cartas. ESCALADA: tus cartas deben ir de menor a mayor rango.',intro:['...¿De verdad creías que ibas a llegar a la cima sin mí?','Tengo tus mismas cartas. Tú y yo somos lo mismo.','Pero tú solo puedes subir. Un paso a la vez.'],rw:s=>{s.redraw++;s.mult*=1.3},rwt:'Doble dash: +1 cambio y ×1.3'},
+{id:'les',n:'Leshy',e:'🕯️',bd:1,q:'Las cartas tienen precio.',rule:'BALANZA: debes ganar por más de 15%. SACRIFICIO: sacrifica una carta al azar para puntaje ×1.5.',intro:['Ahora la mesa es mía, forastero.','La balanza no perdona: ganar apenas no basta.','¿Sacrificarás una carta? A mi cabaña le encantan.'],rw:s=>{s.mult*=1.4},rwt:'Carta de muerte: ×1.4'},
+{id:'meg',n:'Megaera',e:'🔥',bd:1.1,q:'Elige tu castigo.',rule:'PACTO DE CASTIGO: elegiste una desventaja voluntaria (rival +20% o +40%) a cambio de más mejoras.',intro:['Mira quién llegó hasta aquí sin sudar siquiera.','¿Quieres demostrar algo? Hagamos un pacto.','Cuanto más sufras, mejor el botín.'],rw:s=>{s.flat+=25;s.size=Math.min(5,s.size+1)},rwt:'+25% y +1 carta'},
+{id:'hrt',n:'El Corazón',e:'❤️',bd:.75,q:'...tum.',rule:'LATIDO: cada carta que uses resta 8% de puntaje.',intro:['*tum-tum* *tum-tum*','Cada carta que juegues... alimenta mi latido.'],rw:s=>{s.flat+=40},rwt:'Reliquia: +40%'},
+{id:'san',n:'Sans',e:'💀',bd:1.35,q:'es un buen día...',rule:'KARMA: juega perfecto. Cada cambio de mano que uses resta 15% de puntaje.',intro:['hey.','hoy el karma anda suelto, colega.','cada cambio de mano te cuesta caro. ya sabes.'],rw:s=>{s.mult*=1.25;s.redraw++},rwt:'Atajo: ×1.25 y +1 cambio'}];
+function bossP(p,x){const b=S.boss;if(!b)return p;if(b.id=='piz')return S.dl-Date.now()>15000?p*1.5:p;if(b.id=='les')return S.sac?p*1.5:p;if(b.id=='hrt')return p*Math.max(.3,1-.08*x.n);if(b.id=='san')return p*Math.pow(.85,S.redraw-S.left);return p}
+function startBoss(){S.boss=null;S.sac=0;S.lock=-1;S.pact=0;clearInterval(window.bt);if(S.round%5)return;
+let b=S.cb&&S.cbr==S.round?S.cb:null;if(!b){const u=S.bu||(S.bu=[]);let p=BOSS.filter(x=>!u.includes(x.id));if(!p.length){S.bu=[];p=BOSS}b=p[ri(0,p.length-1)];S.bu.push(b.id)}
+S.cb=b;S.cbr=S.round;S.boss=b;S.q=b.q;S.bi=0;S.screen='bintro';if(b.id=='bad')S.dh=S.hand.slice();if(b.id=='dlr')S.lock=ri(0,S.hand.length-1)}
+function beginBoss(){S.screen='play';clearInterval(window.bt);if(S.boss.id=='piz'){S.dl=Date.now()+30000;window.bt=setInterval(()=>{if(!S||S.screen!='play'){clearInterval(window.bt);return}const l=Math.ceil((S.dl-Date.now())/1000),e=$('#tm');if(e)e.textContent='TIEMPO: '+Math.max(0,l)+'s';if(l<=0){clearInterval(window.bt);if(S.seq.length>1)ACT.stand();else{S.res={x:ctx(),ps:0,ds:1,dmod:0,dn:'-',dm:1,gr:1,win:false,fail:0,save:0};S.msg='¡Se acabó el tiempo!';S.screen='result'}render()}},250)}}
+function bdlg(){const b=S.boss,L=b.intro,t=L[Math.min(S.bi,L.length-1)];return`<div class="dbox d-b-${b.id}" data-a="bnext"><div class="pt">${b.e}</div><div class="tx"><div class="nm">${b.n}</div><div id="tw" data-t="${t}"></div></div><i class="arr">▼</i></div>`}
+const bossB=()=>S.boss?`<div class="box" style="border-color:#ff4d6d"><b>⚠ JEFE: ${S.boss.n}</b><br><small>${S.boss.rule}</small>${S.boss.id=='piz'?'<div class="big" id="tm">TIEMPO: 30s</div>':''}</div>`:'';
+const TH={lucas:'lucas',fritz:'fritz',hc:'hk',hn:'hk',he:'hk',jimbo:'jimbo',flower:'flower'};
+function dlg(){const L=DL2[S.ch]||[['f','Toma menos chupitos que yo... si puedes.']],[w,t]=L[Math.min(S.di,L.length-1)],c=CC();
+return`<div class="dbox d-${TH[S.ch]||'def'} ${S.ch}" data-a="dnext"><div class="pt">${w=='p'?c.e:'😈'}</div><div class="tx"><div class="nm ${w=='p'?'':'fm'}">${w=='p'?c.n:'Femme Soule'}</div><div id="tw" class="${w=='t'?'th':''}" data-t="${(w=='t'?'💭 ':'')+t}"></div></div>${S.dd?'':'<i class="arr">▼</i>'}</div>`}
+function typer(){clearInterval(window.tw);const e=$('#tw');if(!e)return;if(e.closest('.d-tut')){e.innerHTML=ph(esc(e.dataset.t));return}const a=Array.from(e.dataset.t);let i=0;window.tw=setInterval(()=>{e.innerHTML=ph(esc(a.slice(0,++i).join('')));if(i>=a.length)clearInterval(window.tw)},22)}
+const dest=()=>CC().flower?(S.round%4==0?'slot':'bar'):(S.round==1||S.round%2==0?'slot':'bar'),after=()=>CC().flower&&!S.bar?'bar':'next';
+function cardH(c,i,sel){const h=hid(i),z=cval(c,S.cx[i]);let hint='';
+if(CC().lucas&&S.seq.length&&!sel){const cur=evalSeq();hint=`<i class="hint">→${num(Math.max(...OPS.filter(o=>o!='×'||S.ops.filter(q=>q=='×').length<MX).map(o=>mod(OPF[o](cur,z)))))}</i>`}
+return`<div class="cw"><button class="card ${h?'back':red(c)?'red':''} ${sel||i==S.lock?'sel':''} ${S.tut!=null&&(S.tut==1&&i==3||S.tut==2&&i==5)?'hl':''}" data-a="pick" data-k="${i}">${h?'?':`<b>${RN(c.r)}</b><span>${c.s}</span><small>${fmt(z)}</small>`}</button>${h?'':`<button class="cxb ${S.cx[i]?'on':''}" data-a="cx" data-k="${i}" ${S.cxu>0&&S.tut==null?'':'disabled'}>ℂ</button>`}${hint}</div>`}
+const face=c=>`<div class="card ${red(c)?'red':''}"><b>${RN(c.r)}</b><span>${c.s}</span><small>${c.r}</small></div>`;
+const luigi=q=>S.boss?`<div class="dealer"><div class="avatar">${S.boss.e}</div><div class="quote"><b>${S.boss.n} (JEFE)</b><br>${S.boss.q}</div></div>`:`<div class="dealer"><div class="avatar">L</div><div class="quote"><b>Luigi, el dealer</b><br>${q}</div></div>`;
+function stats(){return`<div class="row"><span class="pill">Ronda ${S.round}</span><span class="pill">${CC().e} ${CC().n}</span><span class="pill">×${num(S.mult)}</span><span class="pill">${S.flat>=0?'+':''}${S.flat}%</span><span class="pill">🪙 ${S.chips}</span><span class="pill">🍸 ${S.me} vs 😈 ${S.dia}</span><span class="pill">${DF[S.dif].n}</span><span class="pill">ℂ ${S.cxu}</span>${S.heart>0?`<span class="pill">❤️ ${S.heart}</span>`:''}${S.smoke>0?`<span class="pill">💨 ${S.smoke}</span>`:''}${S.see>0?`<span class="pill">🔍 ${S.see}</span>`:''}</div>`+
+(S.jk.length?`<div class="row">${S.jk.map(i=>`<span class="pill">🃏 ${JK[i].n}: ${JK[i].d}</span>`).join('')}</div>`:'')}
+function render(){renderRaw();pixify($('#app'))}
+function renderRaw(){const A=$('#app');if(S&&S.tut!=null){A.innerHTML=tutScreen();typer();return}
+if(!S){A.innerHTML=`<h1>🎰 CASINO COMPLEJO 🎰</h1><button class="btn" data-a="tutorial">▶ TUTORIAL: CÓMO JUGAR</button><p>Forma operaciones con cartas de tu mano y de la mesa. Supera el puntaje de Luigi.</p>
+<div class="box"><small>Toca cartas en orden y elige +, − o ×, de izquierda a derecha (máx. 5 cartas y máx. 2 veces ×, también para Luigi). Cada carta vale su rango (A=1, J=11, Q=12, K=13). El botón <b>ℂ</b> convierte una carta en número complejo (+10% de puntaje por carta usada). <b>Solo puedes usar ese impulso UNA vez por partida</b>: se gasta en la ronda en que plantes con alguna carta ℂ. Elige bien cuándo.</small></div>
+<h2>Dificultad</h2><div class="row">${DF.map((d,i)=>`<button class="btn ${i==dif?'':'sec'}" data-a="dif" data-v="${i}">${d.n}</button>`).join('')}</div><small>${DF[dif].d}</small><h2>Elige personaje</h2>${Object.entries(CH).map(([k,c])=>`<button class="btn up" data-a="start" data-v="${k}"><b>${c.e} ${c.n}</b>${c.d}</button>`).join('')}`;return}
+let h='';
+if(S.screen=='play'){const x=ctx(),n=S.seq.length,anyHid=S.seq.some(hid);let prev='<small>Toca cartas para formar tu operación</small>';
+if(n){const ex=S.seq.map((ci,k)=>(hid(ci)?'(?)':`(${fmt(pv(ci))})`)+(k<S.ops.length?` ${S.ops[k]} `:'')).join('');
+prev=n>1?(anyHid?`<small>${ex}</small><div class="big">= ?</div>Resultado oculto (mesa a ciegas)`:`<small>${ex}</small><div class="big">= ${fmt(x.z)}</div>|z| = ${num(x.m)} → puntaje ≈ <b>${num(total(x))}</b>`):`<small>${ex}</small><br>Agrega otra carta`}
+h=`${stats()}${bossB()}${hintsPlay()}${luigi(S.q)}<div class="row">${S.dh.map(()=>'<div class="card back">♠</div>').join('')}</div>
+<div class="lbl">MESA (compartida con Luigi)</div><div class="row">${S.table.map((c,i)=>cardH(c,S.hand.length+i,S.seq.includes(S.hand.length+i))).join('')}</div>
+<div class="box"><div class="seq">${S.seq.map((ci,k)=>{const c=S.pool[ci];return`<span class="chip ${!hid(ci)&&red(c)?'red':''}" data-a="unpick" data-k="${k}">${hid(ci)?'?':RN(c.r)+c.s}</span>`+(k<S.ops.length?`<button class="op" data-a="op" data-k="${k}">${S.ops[k]}</button>`:'')}).join('')}</div>${prev}</div>
+<div class="lbl">× usados: ${S.ops.filter(o=>o=='×').length}/${MX} · TU MANO</div><div class="row">${S.hand.map((c,i)=>cardH(c,i,S.seq.includes(i))).join('')}</div>
+<div class="pill">Póker (mano+mesa): ${hid(S.hand.length)?'???':x.pn+(x.pmm>1?' ×'+num(x.pmm):'')}</div>${CC().lucas?`<div class="pill good">🧢 Máximo posible (sin ℂ): ${num(S.max)}</div>`:''}
+${S.reto?`<div class="box" style="padding:7px;border-color:#ff4d6d"><small>😈 RETO OBLIGATORIO: ${S.reto.d}</small></div>`:''}<div class="box" style="padding:7px"><small>🎯 Objetivo: ${S.obj.d} → ${CC().jimbo?'cómodín':'+3 fichas'}</small></div>
+<button class="btn sec" data-a="redraw" ${S.left?'':'disabled'}>🔄 Cambiar mano (${S.left})</button><button class="btn sec" data-a="clear">Limpiar</button>${S.boss&&S.boss.id=='les'&&!S.sac?'<button class="btn sec" data-a="sac">🕯️ Sacrificio ×1.5</button>':''}
+<button class="btn" data-a="stand" ${n>1?'':'disabled'}>Plantarse</button>`}
+else if(S.screen=='result'){const r=S.res;h=`${stats()}${luigi(S.q)}
+<div class="row">${S.dh.map(face).join('')}</div><div class="lbl">MESA</div><div class="row">${S.table.map(face).join('')}</div>
+<div class="box"><h2 class="${r.win?'good':'bad'}">${r.win?'¡Ganas la ronda!':r.fail?'¡Reto fallido!':'Pierdes...'}</h2>
+Tú: |z| = ${num(r.x.m)} · ${r.x.pn} ×${num(r.x.pmm)}<div class="big">${num(r.ps)}</div>
+Luigi: |z| = ${num(r.dmod)} · ${r.dn} ×${num(r.dm)} · nivel ×${num(r.gr)}<div class="big">${num(r.ds)}</div><small>${S.msg}</small></div>
+${r.win?`${dest()=='slot'?'<button class="btn" data-a="slot">🎰 Tragaperras</button>':''}${dest()=='bar'||CC().flower?'<button class="btn" data-a="bar">🍸 Bar de la Diabla</button>':''}${CC().wander?'<button class="btn" data-a="shop">🛒 Salir a la tienda</button>':''}${CC().nav?'<button class="btn" data-a="pork">🐷 Emporio de Porkrind</button>':''}${CC().flower?'':'<button class="btn sec" data-a="next">Siguiente ronda</button>'}`:r.save?`<h2 class="good">❤️ ¡Te salva el Corazón!</h2><p>Repites la ronda.</p><button class="btn" data-a="retry">Repetir ronda</button>`:`<h2 class="neon">Game over</h2><p>Rondas superadas: <b>${S.round-1}</b></p><button class="btn" data-a="menu">Volver a jugar</button>`}`}
+else if(S.screen=='shop'){h=`${stats()}<h2>🛒 Tienda del errante</h2>${hintH('shop')}`+UP.map((u,i)=>u.g?`<button class="btn up" data-a="buy" data-v="${i}" ${S.chips>=(u.g==2?10:5)?'':'disabled'}><b>${u.n} — 🪙 ${u.g==2?10:5}</b>${u.d}</button>`:'').join('')+`<button class="btn" data-a="next">Siguiente ronda →</button>`}
+else if(S.screen=='slot'){const s=S.slot,rl=s.reels||['?','?','?'];
+h=`${stats()}<h2>🎰 Tragaperras</h2>${hintH('slot')}<div class="reels">${rl.map(x=>`<div class="reel">${x}</div>`).join('')}</div>`;
+if(!s.reels)h+=`<button class="btn" data-a="spin">¡Girar!</button><button class="btn sec" data-a="${after()}">Saltar</button>`;
+else if(s.qq)h+=`${rl[0]==rl[1]&&rl[1]==rl[2]?'<h2 class="good">¡JACKPOT! (+10% si aciertas)</h2>':''}<div class="box">Resuelve${CC().lucas?' (versión difícil)':''}:<div class="big">${s.qq.t}</div>
+<input id="re" inputmode="text" placeholder="${s.cx?'real':'resultado'}">${s.cx?' + <input id="im" inputmode="text" placeholder="imag"> i':''}</div>
+${s.cx?'':'<button class="btn sec" data-a="cxq">ℂ Reto complejo (+3 fichas)</button>'}<button class="btn" data-a="check">Comprobar</button>`}
+else if(S.screen=='pick'){const s=S.slot;h=`${stats()}<h2>${s.ok?'¡Correcto!':'Respuesta incorrecta'}</h2><p>${s.blind?'Mejoras a ciegas: elige una carta misteriosa.':'Elige una mejora:'}</p>`+
+s.opts.map(i=>s.blind?`<button class="btn up" data-a="choose" data-v="${i}"><b>❓ Misteriosa</b>Puede ser buena... o no</button>`:`<button class="btn up" data-a="choose" data-v="${i}"><b>${UP[i].g?'✅':'⚠️'} ${UP[i].n}</b>${UP[i].d}</button>`).join('')}
+else if(S.screen=='got'){h=`${stats()}<h2>Obtuviste</h2><div class="box"><div class="big ${S.got.g?'good':'bad'}">${S.got.n}</div>${S.got.d}</div><button class="btn" data-a="${after()}">Siguiente →</button>`}
+else if(S.screen=='bar'){h=`${stats()}<h2>🍸 Escoge tu veneno</h2>${hintH('bar')}${dlg()}<div class="lbl">${S.dd?'Todo reto que elijas es obligatorio.':'Toca la caja para continuar'}</div>`+(S.dd?S.bo.map((o,i)=>`<button class="btn up" data-a="sip" data-v="${i}"><b>🍸 ${o.sh} chupito${o.sh>1?'s':''}: ${RT[o.r].d}</b>Premio: ${o.rw.map(j=>UP[j].n).join(' + ')}</button>`).join(''):'')}
+else if(S.screen=='barres'){h=`${stats()}<h2>😈 Trato hecho</h2><div class="box">${S.bm}<br>Reto activo: <b>${S.reto.d}</b></div><small>Cúmplelo en la próxima ronda o pierdes.</small><br><button class="btn" data-a="next">Siguiente ronda →</button>`}
+else if(S.screen=='bintro'){h=`${stats()}<h2>⚠ JEFE ⚠</h2>${bdlg()}<div class="lbl">Toca la caja para continuar</div>`}
+else if(S.screen=='pact'){h=`${stats()}<h2>🔥 PACTO DE CASTIGO</h2><p>Elige cuánto quieres sufrir:</p><button class="btn up" data-a="pact" data-v="0"><b>Sin pacto</b>Rival normal, sin extras.</button><button class="btn up" data-a="pact" data-v="1"><b>Pacto I</b>Rival +20% · +1 mejora muy buena si ganas.</button><button class="btn up" data-a="pact" data-v="2"><b>Pacto II</b>Rival +40% · +2 mejoras muy buenas si ganas.</button>`}
+else if(S.screen=='pshop'){h=`${stats()}<h2>🐷 Emporio de Porkrind</h2>${hintH('pork')}<div class="dbox d-pork"><div class="pt">🐷</div><div class="tx"><div class="nm">Porkrind</div><div>${S.pg}</div></div></div>`+S.pk.map((id,k)=>`<button class="btn up" data-a="pbuy" data-k="${k}" ${S.chips>=PK[id].p?'':'disabled'}><b>${PK[id].n} — 🪙 ${PK[id].p}</b>${PK[id].d}</button>`).join('')+`<button class="btn" data-a="next">Siguiente ronda →</button>`}
+A.innerHTML=h;typer()}
+try{if(!localStorage.getItem('tutdone'))ACT.tutorial()}catch(e){}
+render();
+</script>
+</body>
+</html>
